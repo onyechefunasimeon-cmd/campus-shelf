@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Shelf • student book marketplace</title>
+    <!-- Font Awesome 6 (free) for icons + complex Jumia-like feel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- header with LOGO (CAMPUS SHELF) -->
+        <header class="top-header">
+            <div class="logo-area">
+                <div class="campus-shelf-logo">
+                    <i class="fas fa-book-open"></i>
+                    <span class="logo-text">CAMPUS SHELF</span>
+                </div>
+
+            </div>
+
+            <div class="header-search">
+                <select>
+                    <option>All departments</option>
+                    <option>Textbooks</option>
+                    <option>Fiction</option>
+                    <option>Science</option>
+                    <option>Notes</option>
+                </select>
+                <input id="searchInput" type="text" placeholder="Search for books, ISBN, authors..." autocomplete="off">
+                <div class="search-suggestions" id="searchSuggestions" aria-hidden="true"></div>
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="action-item"><i class="far fa-heart"></i><span>Wishlist</span></div>
+                <a href="account.html" class="action-item" id="account-link"><i
+                        class="far fa-user-circle"></i><span>Account</span></a>
+                <a href="cart.html" class="action-item" id="cart-link" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart <span class="cart-badge" id="cart-count">0</span></span>
+                </a>
+            </div>
+        </header>
+
+        <!-- horizontal category nav -->
+        <div class="category-nav">
+            <span><i class="fas fa-microchip"></i> Electronics</span>
+            <span><i class="fas fa-tshirt"></i> Fashion</span>
+            <span><i class="fas fa-laptop"></i> Computing</span>
+            <span><i class="fas fa-dumbbell"></i> Sports</span>
+            <span><i class="fas fa-music"></i> Media</span>
+            <span><i class="fas fa-flask"></i> Lab notes</span>
+            <span><i class="fas fa-seedling"></i> Campus life</span>
+        </div>
+
+        <!-- MAIN GRID: SIDEBAR + PRODUCTS (complex) -->
+        <div class="main-grid">
+            <!-- FILTER SIDEBAR (elaborate) -->
+            <aside class="filter-sidebar">
+                <div class="filter-title"><i class="fas fa-sliders-h"></i> refine</div>
+                <div class="filter-group">
+                    <h4>condition</h4>
+                    <label><input type="checkbox" checked> Like new</label>
+                    <label><input type="checkbox"> Good (annotations)</label>
+                    <label><input type="checkbox"> Acceptable</label>
+                    <label><input type="checkbox"> E-book (digital)</label>
+                </div>
+                <div class="filter-group">
+                    <h4>faculty / course</h4>
+                    <label><input type="checkbox"> Business (23)</label>
+                    <label><input type="checkbox"> Engineering (41)</label>
+                    <label><input type="checkbox"> Arts (17)</label>
+                    <label><input type="checkbox"> Law (12)</label>
+                </div>
+                <div class="filter-group">
+                    <h4>price range (GHS)</h4>
+                    <div class="price-range">
+                        <input type="number" placeholder="min" value="5" step="1"> —
+                        <input type="number" placeholder="max" value="350" step="5">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h4>seller rating</h4>
+                    <label><input type="checkbox"> ★ 4.5 & above</label>
+                    <label><input type="checkbox"> ★★★★☆ & up</label>
+                </div>
+                <button
+                    style="background:#fbb800; border:0; width:100%; padding:12px; border-radius:40px; font-weight:700; color:#002f4b; margin-top:4px;"><i
+                        class="fas fa-check"></i> apply filters</button>
+            </aside>
+
+            <!-- PRODUCT SECTION -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book" style="color:#fbb800;"></i> recommended for you</h2>
+                    <div class="view-options">
+                        <i class="fas fa-th-large"></i>
+                        <i class="fas fa-list"></i>
+                        <span>sort by: <strong>popular</strong> <i class="fas fa-chevron-down"></i></span>
+                    </div>
+                </div>
+
+                <!-- dynamic book grid (we use javascript to inject or static with rich data) -->
+                <div class="book-grid" id="bookGrid">
+                    <!-- cards will be populated from js to allow cart updates & badge demo  -->
+                </div>
+
+                <!-- additional complex block: campus shelf extra -->
+                <div class="campus-promo">
+                    <div class="promo-text">
+                        <h3><i class="fas fa-id-card"></i> verified students only <span>extra 15% off</span></h3>
+                        <p style="opacity:0.8; margin-top:8px;">Sell back your old books • Free pickup • Cash on campus
+                        </p>
+                    </div>
+                    <div class="student-verify">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                        <span style="font-weight:600;">verify @ .edu</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- footer (complex / many columns) -->
+        <footer class="campus-footer">
+            <div class="footer-col">
+                <p>campus shelf</p>
+                <ul>
+                    <li>about us</li>
+                    <li>student perks</li>
+                    <li>campus ambassadors</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p>help</p>
+                <ul>
+                    <li>payments</li>
+                    <li>shipping</li>
+                    <li>book buyback</li>
+                    <li>faq</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p>legal</p>
+                <ul>
+                    <li>privacy</li>
+                    <li>terms</li>
+                    <li>seller code</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p>connect</p>
+                <ul>
+                    <li>instagram</li>
+                    <li>tiktok</li>
+                    <li>whatsapp</li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 CAMPUS SHELF — student first</span>
+                <span><i class="fas fa-cc-mastercard"></i> <i class="fas fa-cc-visa"></i> <i
+                        class="fas fa-mobile-alt"></i> momo</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- toast for cart feedback -->
+    <div id="toast" class="toast-message"><i class="fas fa-check-circle"></i> <span id="toast-text">Added to cart</span>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
