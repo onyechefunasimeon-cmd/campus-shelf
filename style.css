@@ -49,6 +49,15 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     }
 
+    /* logo link so clicking logo navigates to home */
+    .logo-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+    }
+
     .campus-shelf-logo i {
         font-size: 2.3rem;
         color: #002f4b;
@@ -325,18 +334,80 @@
     /* Responsive fallbacks: 2 columns on medium, 1 column on small screens */
     @media (max-width: 1000px) {
         .book-grid {
+            /* show 2 products per row on Android / small screens */
             grid-template-columns: repeat(2, 1fr);
         }
 
         .main-grid {
             grid-template-columns: 1fr;
             padding: 1rem;
+
+            /* cart-specific grid: 3 columns on desktop, responsive down to 1 */
+            .cart-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            @media (max-width: 1000px) {
+                .cart-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 600px) {
+                .cart-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Mobile bottom menu bar (Android view) */
+            .mobile-bottom-bar {
+                display: none;
+            }
+
+            @media (max-width: 600px) {
+                .mobile-bottom-bar {
+                    display: flex;
+                    position: fixed;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    height: 60px;
+                    background: white;
+                    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.08);
+                    align-items: center;
+                    justify-content: space-around;
+                    z-index: 80;
+                    padding: 6px 8px;
+                }
+
+                .mobile-bottom-bar .mobile-btn {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 4px;
+                    background: transparent;
+                    border: none;
+                    color: #0a1c2f;
+                    font-size: 0.75rem;
+                    cursor: pointer;
+                    width: 64px;
+                }
+
+                .mobile-bottom-bar .mobile-btn i {
+                    font-size: 1.25rem;
+                    color: #fbb800;
+                }
+            }
         }
     }
 
     @media (max-width: 600px) {
         .book-grid {
-            grid-template-columns: 1fr;
+            /* 2 items per row on Android / small screens */
+            grid-template-columns: repeat(2, 1fr);
         }
 
         .header-search {

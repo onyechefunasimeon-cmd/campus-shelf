@@ -15,11 +15,12 @@
         <!-- header copied from index.html to keep consistent layout -->
         <header class="top-header">
             <div class="logo-area">
-                <div class="campus-shelf-logo">
-                    <i class="fas fa-book-open"></i>
-                    <span class="logo-text">CAMPUS SHELF</span>
-                </div>
-
+                <a href="index.html" class="logo-link">
+                    <div class="campus-shelf-logo">
+                        <i class="fas fa-book-open"></i>
+                        <span class="logo-text">CAMPUS SHELF</span>
+                    </div>
+                </a>
             </div>
 
             <div class="header-search">
@@ -36,7 +37,8 @@
             </div>
 
             <div class="user-actions">
-                <div class="action-item"><i class="far fa-heart"></i><span>Wishlist</span></div>
+                <a href="wishlist.html" class="action-item" id="wishlist-link"><i
+                        class="far fa-heart"></i><span>Wishlist</span></a>
                 <a href="account.html" class="action-item" id="account-link"><i
                         class="far fa-user-circle"></i><span>Account</span></a>
                 <a href="cart.html" class="action-item" id="cart-link" aria-label="Cart">
@@ -77,6 +79,8 @@
                 <ul>
                     <li>about us</li>
                     <li>student perks</li>
+                    <li><a href="https://wa.me/2348079612472?text=Hello%20Campus%20Shelf%2C%20I%20need%20help%20with%20my%20order"
+                            target="_blank" rel="noopener">contact us</a></li>
                     <li>campus ambassadors</li>
                 </ul>
             </div>
@@ -116,6 +120,13 @@
     <!-- toast for cart feedback -->
     <div id="toast" class="toast-message"><i class="fas fa-check-circle"></i> <span id="toast-text">Added to
             cart</span>
+    </div>
+
+    <!-- mobile bottom bar for Android view -->
+    <div class="mobile-bottom-bar" id="mobileBar">
+        <button class="mobile-btn" id="mb-wishlist"><i class="far fa-heart"></i><span>Wishlist</span></button>
+        <button class="mobile-btn" id="mb-account"><i class="far fa-user-circle"></i><span>Account</span></button>
+        <button class="mobile-btn" id="mb-cart"><i class="fas fa-shopping-cart"></i><span>Cart</span></button>
     </div>
 
     <script src="./script.js"></script>

@@ -15,11 +15,12 @@
         <!-- header with LOGO (CAMPUS SHELF) -->
         <header class="top-header">
             <div class="logo-area">
-                <div class="campus-shelf-logo">
-                    <i class="fas fa-book-open"></i>
-                    <span class="logo-text">CAMPUS SHELF</span>
-                </div>
-
+                <a href="index.html" class="logo-link">
+                    <div class="campus-shelf-logo">
+                        <i class="fas fa-book-open"></i>
+                        <span class="logo-text">CAMPUS SHELF</span>
+                    </div>
+                </a>
             </div>
 
             <div class="header-search">
@@ -36,7 +37,8 @@
             </div>
 
             <div class="user-actions">
-                <div class="action-item"><i class="far fa-heart"></i><span>Wishlist</span></div>
+                <a href="wishlist.html" class="action-item" id="wishlist-link"><i
+                        class="far fa-heart"></i><span>Wishlist</span></a>
                 <a href="account.html" class="action-item" id="account-link"><i
                         class="far fa-user-circle"></i><span>Account</span></a>
                 <a href="cart.html" class="action-item" id="cart-link" aria-label="Cart">
@@ -47,7 +49,7 @@
         </header>
 
         <!-- horizontal category nav -->
-        <div class="category-nav">
+        <!-- <div class="category-nav">
             <span><i class="fas fa-microchip"></i> Electronics</span>
             <span><i class="fas fa-tshirt"></i> Fashion</span>
             <span><i class="fas fa-laptop"></i> Computing</span>
@@ -55,7 +57,7 @@
             <span><i class="fas fa-music"></i> Media</span>
             <span><i class="fas fa-flask"></i> Lab notes</span>
             <span><i class="fas fa-seedling"></i> Campus life</span>
-        </div>
+        </div> -->
 
         <!-- MAIN GRID: SIDEBAR + PRODUCTS (complex) -->
         <div class="main-grid">
@@ -96,7 +98,7 @@
             <!-- PRODUCT SECTION -->
             <section class="products-section">
                 <div class="section-header">
-                    <h2><i class="fas fa-book" style="color:#fbb800;"></i> recommended for you</h2>
+                    <h2><i class="fas fa-book" style="color:#fbb800;"></i> Recommended for You</h2>
                     <div class="view-options">
                         <i class="fas fa-th-large"></i>
                         <i class="fas fa-list"></i>
@@ -131,6 +133,9 @@
                 <ul>
                     <li>about us</li>
                     <li>student perks</li>
+                    <li><a href="https://wa.me/2338079612472?text=Hello%20Campus%20Shelf%2C%20I%20need%20help%20with%20my%20order"
+                            target="_blank" rel="noopener" style="text-decoration: none; color: grey">contact us</a>
+                    </li>
                     <li>campus ambassadors</li>
                 </ul>
             </div>
@@ -161,15 +166,13 @@
             </div>
             <div class="footer-bottom">
                 <span>© 2026 CAMPUS SHELF — student first</span>
-                <span><i class="fas fa-cc-mastercard"></i> <i class="fas fa-cc-visa"></i> <i
-                        class="fas fa-mobile-alt"></i> momo</span>
+
             </div>
         </footer>
     </div>
 
-    <!-- toast for cart feedback -->
-    <div id="toast" class="toast-message"><i class="fas fa-check-circle"></i> <span id="toast-text">Added to cart</span>
-    </div>
+
+
 
     <script src="./script.js"></script>
 </body>
